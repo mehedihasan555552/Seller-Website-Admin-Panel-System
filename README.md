@@ -83,24 +83,19 @@ All names, emails and orders shown are made-up sample data. Select an image to s
 Everyone uses the same sign-in page. The app then checks the user's group and sends them to the right place.
 
 ```mermaid
-flowchart LR
+flowchart TD
     visitor([Visitor]) --> signup[Sign up]
     visitor --> login[Sign in]
     signup -->|joins the customer group| login
     login --> role{Which group?}
 
-    role -->|admin| dashboard[Dashboard]
-    dashboard --> orders[Place, update and delete orders]
-    dashboard --> customers[Customer pages and order filters]
-    dashboard --> products[Product list]
+    role -->|admin| admin["Admin dashboard:<br>manage orders,<br>view customers,<br>browse products"]
+    role -->|customer| mine["My orders:<br>track own orders,<br>edit own profile"]
 
-    role -->|customer| mine[My orders]
-    mine --> profile[Profile and picture]
-
-    classDef admin fill:#4cb4c7,stroke:#2b7f8e,color:#0b2426
-    classDef customer fill:#7cd1c0,stroke:#3f9484,color:#0b2426
-    class dashboard,orders,customers,products admin
-    class mine,profile customer
+    classDef adminStyle fill:#4cb4c7,stroke:#2b7f8e,color:#0b2426
+    classDef customerStyle fill:#7cd1c0,stroke:#3f9484,color:#0b2426
+    class admin adminStyle
+    class mine customerStyle
 ```
 
 ### Data model
